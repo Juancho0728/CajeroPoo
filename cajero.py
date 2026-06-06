@@ -9,15 +9,43 @@ class Cajero:
     def depositar(self,):
       monto = float(input("Ingrese el monto a depositar: "))
 
-        if monto <= 0:
-          self.saldo += monto
-            print(f"Depósito realizado correctamente.")
-    def retirar_dinero(self, cantidad):
-        if cantidad > self.saldo:
+    if monto <= 0:
+        self.saldo += monto
+        print("Depósito realizado correctamente.")
+    else:
+        print("Monto inválido.")
+
+    def retirar(self):
+        monto = float(input("Ingrese el monto a retirar: "))
+
+        if monto> self.saldo:
             print("Fondos insuficientes.")
         else:
-            self.saldo -= cantidad
-            print(f"Has retirado {cantidad}. Saldo restante: {self.saldo}")
+            self.saldo -= monto
+            print("Retiro realizado correctamente.")
+
+            def menu(self):
+                while True:
+                    print("\n===== CAJERO AUTOMÁTICO =====")
+                    print("1. Consultar saldo")
+                    print("2. Depositar")
+                    print("3. Retirar")
+                    print("4. Salir")
+
+                    opcion = input("Seleccione una opción: ")
+
+                    if opcion == "1":
+                        self.consultar_saldo()
+                    elif opcion == "2":
+                        self.depositar()
+                    elif opcion == "3":
+                        self.retirar()
+                    elif opcion == "4":
+                        print("Gracias por usar el cajero automático.")
+                        break
+                    else:
+                        print("Opción inválida. Por favor, seleccione una opción válida.")
+            
 
     
 
